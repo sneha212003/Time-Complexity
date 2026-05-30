@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ Time Complexity Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="logo-icon">⚙</div>
+      <div>
+        <div class="header-title">C++ Time Complexity Analyzer</div>
+        <div class="header-sub">analyze · annotate · simulate · output</div>
+      </div>
+    </div>
+    <div class="header-pills">
+      <span class="pill pill-green">O(1) constant</span>
+      <span class="pill pill-blue">O(log n) log</span>
+      <span class="pill pill-yellow">O(n) linear</span>
+      <span class="pill pill-red">O(n²) quadratic</span>
+    </div>
+  </header>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <button class="btn btn-primary" id="btnAnalyze">▶&nbsp; Analyze Code</button>
+    <button class="btn btn-success" id="btnSimulate">⚡&nbsp; Simulate Execution</button>
+    <button class="btn btn-danger" id="btnStop">■&nbsp; Stop</button>
+    <div class="toolbar-sep"></div>
+    <button class="btn btn-ghost" id="btnClear">✕ Clear</button>
+    <button class="btn btn-ghost" id="btnExample">📋 Load Example</button>
+    <div class="toolbar-sep"></div>
+    <div class="speed-wrap">
+      <span class="speed-label">Speed:</span>
+      <select class="speed-sel" id="speed">
+        <option value="1000">Slow</option>
+        <option value="500" selected>Normal</option>
+        <option value="200">Fast</option>
+        <option value="80">Turbo</option>
+      </select>
+    </div>
+    <div class="status-bar">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Ready</span>
+    </div>
+  </div>
+
+  <!-- PANELS -->
+  <div class="panels-row">
+    <!-- LEFT: EDITOR -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">📝 input.cpp — editor</span>
+        <span class="panel-hint">Tab = 4 spaces</span>
+      </div>
+      <div class="editor-container">
+        <div class="line-nums" id="lineNums"><span>1</span></div>
+        <textarea id="editor" spellcheck="false" placeholder="// Write or paste your C++ code here..."></textarea>
+      </div>
+    </div>
+
+    <!-- RIGHT: ANNOTATED -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">🔍 annotated — complexity view</span>
+        <span class="panel-hint">executing line highlighted in both panels</span>
+      </div>
+      <div class="annotated-scroll">
+        <div class="annotated-inner" id="annotated">
+          <div class="placeholder">Click "Analyze Code" to see per-line complexity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREAKDOWN -->
+  <div class="breakdown">
+    <div class="section-header" id="breakdownToggle">
+      <div class="section-title">📊 Complexity Breakdown — line by line calculation</div>
+      <span class="section-chevron open" id="breakdownChevron">▼</span>
+    </div>
+    <div class="breakdown-body" id="breakdownBody">
+      <div class="placeholder">Run analysis to see line-by-line breakdown with calculations</div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-row">
+    <div class="summary-card">
+      <div class="summary-icon">⏱</div>
+      <div>
+        <div class="summary-label">Overall Time Complexity</div>
+        <div class="summary-value" id="overallTime" style="color:var(--text3)">—</div>
+        <div class="summary-sub" id="overallTimeSub">Run analysis first</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">🗄</div>
+      <div>
+        <div class="summary-label">Space Complexity</div>
+        <div class="summary-value" id="overallSpace" style="color:var(--text3)">—</div>
+        <div class="summary-sub" id="overallSpaceSub">Run analysis first</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="output-section">
+    <div class="output-header">
+      <div class="output-title">
+        <div class="status-dot" id="outputDot" style="background:var(--text3)"></div>
+        Terminal Output — cout simulation
+      </div>
+      <span style="font-size:10px;color:var(--text3);font-family:'Fira Code',monospace">simulated C++ stdout</span>
+    </div>
+    <div class="output-content empty" id="outputBox">Run analysis to see simulated output of your code...</div>
+  </div>
+
+  <footer>
+    <span>C++ Time Complexity Analyzer &nbsp;·&nbsp; single-file HTML</span>
+    <span>supports: O(1) · O(log n) · O(n) · O(n log n) · O(n²) · O(n³)</span>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
